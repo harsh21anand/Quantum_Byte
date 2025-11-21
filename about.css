@@ -1,0 +1,448 @@
+/* ===========================
+   BASE & MAIN LAYOUT
+=========================== */
+
+.about-main {
+    padding-top: 80px;
+}
+
+/* ---------------------------
+   HERO SECTION
+---------------------------- */
+.about-hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('https://source.unsplash.com/random/1920x1080/?technology,office') center/cover;
+    padding: 120px 20px 60px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(83, 18, 214, 0.3));
+    z-index: 0;
+}
+
+.about-hero h1,
+.about-hero p {
+    position: relative;
+    z-index: 1;
+}
+
+.about-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    color: #38bdf8;
+    animation: fadeInUp 1s ease-out;
+}
+
+.about-hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    animation: fadeInUp 1s ease-out 0.3s forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------------------------
+   OVERVIEW SECTION
+---------------------------- */
+.company-overview {
+    padding: 4rem 2rem;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 2rem 0;
+    align-items: start;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    color: #f1f5f9;
+}
+
+/* ---------------------------
+   STATS SECTION
+---------------------------- */
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.stat-item {
+    background: #1e293b;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #334155;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+}
+
+.stat-item i {
+    color: #38bdf8;
+    margin-bottom: 1rem;
+}
+
+.stat-item h3 {
+    font-size: 2.5rem;
+    color: #38bdf8;
+    margin: 0.5rem 0;
+}
+
+.stat-item p {
+    color: #cbd5e1;
+    margin: 0;
+}
+
+/* ---------------------------
+   MISSION & VISION
+---------------------------- */
+.mission-vision {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    padding: 4rem 2rem;
+    background: #1e293b;
+}
+
+.mission, .vision {
+    padding: 2rem;
+    background: #0f172a;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #334155;
+    transition: all 0.3s ease;
+}
+
+.mission:hover,
+.vision:hover {
+    border-color: #38bdf8;
+    transform: translateY(-5px);
+}
+
+.mission h2, .vision h2 {
+    color: #38bdf8;
+    margin-bottom: 1rem;
+}
+
+.mission p, .vision p {
+    color: #f1f5f9;
+    line-height: 1.8;
+}
+
+/* Hover Glare Effect */
+.mission::before, .vision::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.1), transparent);
+    transition: 0.5s;
+}
+
+.mission:hover::before, .vision:hover::before {
+    left: 100%;
+}
+
+/* ---------------------------
+   VALUES SECTION
+---------------------------- */
+.values {
+    padding: 4rem 2rem;
+}
+
+.values h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.value-item {
+    background: #1e293b;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #334155;
+    position: relative;
+}
+
+.value-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+}
+
+.value-item i {
+    color: #38bdf8;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.value-item:hover i {
+    transform: scale(1.1);
+}
+
+.value-item h3 {
+    color: #f1f5f9;
+    margin: 1rem 0;
+}
+
+.value-item p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.logo-container a {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.company-logo {
+    transition: transform 0.3s ease;
+}
+
+.company-logo:hover {
+    transform: scale(1.05);
+}
+
+/* ---------------------------
+   RESPONSIVE BREAKPOINTS
+---------------------------- */
+
+/* 📱 Mobile Devices (480px and below) */
+@media (max-width: 480px) {
+    .about-hero {
+        padding: 100px 15px 40px;
+    }
+
+    .about-hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .about-hero p {
+        font-size: 0.9rem;
+    }
+
+    .company-overview {
+        padding: 2rem 1rem;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 1rem 0;
+    }
+
+    .about-stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-item {
+        padding: 1.5rem;
+    }
+
+    .stat-item h3 {
+        font-size: 2rem;
+    }
+
+    .mission-vision {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem 1rem;
+    }
+
+    .mission, .vision {
+        padding: 1.5rem;
+    }
+
+    .values {
+        padding: 2rem 1rem;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .value-item {
+        padding: 1.5rem;
+    }
+}
+
+/* 📱 Small Tablets (576px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .about-hero {
+        padding: 110px 20px 50px;
+    }
+
+    .about-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-hero p {
+        font-size: 1rem;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .stat-item {
+        padding: 1.5rem 1rem;
+    }
+
+    .stat-item h3 {
+        font-size: 2rem;
+    }
+
+    .mission-vision {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 1.5rem;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 💻 Tablets (769px - 992px) */
+@media (min-width: 769px) and (max-width: 992px) {
+    .about-hero h1 {
+        font-size: 3rem;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mission-vision {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 💻 Medium Laptops (993px - 1199px) */
+@media (min-width: 993px) and (max-width: 1199px) {
+    .about-hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* 🖥️ Large Screens (1200px and above) */
+@media (min-width: 1200px) {
+    .about-hero h1 {
+        font-size: 4rem;
+    }
+
+    .about-hero p {
+        font-size: 1.4rem;
+    }
+
+    .company-overview,
+    .values {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .mission-vision {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 5rem 2rem;
+    }
+}
+
+/* 🖥️ Extra Large Screens (1600px and above) */
+@media (min-width: 1600px) {
+    .about-hero {
+        padding: 160px 20px 80px;
+    }
+
+    .about-hero h1 {
+        font-size: 4.5rem;
+    }
+
+    .about-grid,
+    .values-grid,
+    .mission-vision {
+        max-width: 1500px;
+        margin: 0 auto;
+    }
+
+    .stat-item h3 {
+        font-size: 3rem;
+    }
+}
+
+/* ---------------------------
+   PRINT STYLES
+---------------------------- */
+@media print {
+    .about-hero {
+        background: none;
+        color: #000;
+    }
+
+    .stat-item,
+    .mission,
+    .vision,
+    .value-item {
+        border: 1px solid #000;
+        background: #fff;
+        color: #000;
+    }
+}

@@ -1,0 +1,569 @@
+/* ================================
+   BASE STYLES
+================================ */
+
+.careers-main {
+    padding-top: 0;
+}
+
+/* Hero Section */
+.careers-hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('https://source.unsplash.com/random/1920x1080/?office,technology,team') center/cover;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+
+.hero-content {
+    max-width: 800px;
+    width: 100%;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    animation: fadeInUp 1s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Search Box */
+.search-box {
+    display: flex;
+    max-width: 600px;
+    margin: 30px auto;
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+    opacity: 0;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 30px 0 0 30px;
+    font-size: 1rem;
+    background: white;
+    color: #0f172a;
+}
+
+.search-box input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
+}
+
+.search-box button {
+    padding: 15px 30px;
+    border: none;
+    background: #38bdf8;
+    color: white;
+    border-radius: 0 30px 30px 0;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-box button:hover {
+    background: #0ea5e9;
+}
+
+/* Section Headings */
+section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #38bdf8;
+    margin-bottom: 20px;
+    padding-top: 60px;
+}
+
+/* Career Paths Section */
+.career-paths {
+    padding: 60px 20px;
+    background: #0f172a;
+}
+
+.paths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.path-card,
+.benefit-card {
+    background: #1e293b;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #334155;
+}
+
+.path-card:hover,
+.benefit-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(56, 189, 248, 0.3);
+    border-color: #38bdf8;
+}
+
+.path-card img,
+.benefit-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.path-card:hover img,
+.benefit-card:hover img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.path-card h3,
+.benefit-card h3 {
+    margin: 0 0 10px 0;
+    color: #38bdf8;
+    font-size: 1.5rem;
+}
+
+.path-card p,
+.benefit-card p {
+    margin: 0 0 20px 0;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.path-link {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #38bdf8;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.path-link:hover {
+    background: #0ea5e9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+}
+
+/* Current Openings */
+.current-openings {
+    padding: 60px 20px;
+    background: #1e293b;
+}
+
+/* Filters */
+.filters {
+    text-align: center;
+    margin: 30px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 12px 25px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #f1f5f9;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-btn:hover {
+    background: #1e293b;
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+.filter-btn.active {
+    background: #38bdf8;
+    color: white;
+    border-color: #38bdf8;
+}
+
+/* Jobs Grid */
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    min-height: 200px;
+}
+
+.job-card {
+    background: #0f172a;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+    transition: all 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+}
+
+.job-card h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.job-card p {
+    color: #cbd5e1;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.job-card i {
+    color: #38bdf8;
+    width: 20px;
+}
+
+.apply-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #38bdf8;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.apply-btn:hover {
+    background: #0ea5e9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+}
+
+.logo-container a {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.company-logo {
+    transition: transform 0.3s ease;
+}
+
+.company-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Benefits Section */
+.benefits {
+    padding: 60px 20px;
+    background: #0f172a;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Application Process */
+.application-process {
+    padding: 60px 20px;
+    background: #1e293b;
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.step {
+    text-align: center;
+    padding: 20px;
+    background: #0f172a;
+    border-radius: 15px;
+    border: 1px solid #334155;
+    transition: all 0.3s ease;
+}
+
+.step:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: #38bdf8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.step h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* ===============================
+   RESPONSIVE BREAKPOINTS
+================================= */
+
+/* 📱 Mobile (480px and below) */
+@media (max-width: 480px) {
+    .careers-hero {
+        min-height: 400px;
+        padding: 1rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .search-box {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .search-box input,
+    .search-box button {
+        border-radius: 25px;
+        width: 100%;
+    }
+
+    .search-box input {
+        margin-bottom: 10px;
+    }
+
+    section h2 {
+        font-size: 1.75rem;
+        padding-top: 40px;
+    }
+
+    .paths-grid,
+    .benefits-grid,
+    .jobs-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px 10px;
+    }
+
+    .process-steps {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .filters {
+        padding: 0 10px;
+    }
+
+    .filter-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .career-paths,
+    .current-openings,
+    .benefits,
+    .application-process {
+        padding: 40px 15px;
+    }
+}
+
+/* 📱 Small Tablets (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .careers-hero {
+        min-height: 450px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-box input,
+    .search-box button {
+        border-radius: 25px;
+        width: 100%;
+    }
+
+    section h2 {
+        font-size: 2rem;
+    }
+
+    .paths-grid,
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 💻 Tablets (769px - 992px) */
+@media (min-width: 769px) and (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .paths-grid,
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .jobs-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 💻 Small Laptops (993px - 1199px) */
+@media (min-width: 993px) and (max-width: 1199px) {
+    .paths-grid,
+    .benefits-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .jobs-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 🖥️ Large Screens (1200px and above) */
+@media (min-width: 1200px) {
+    .careers-hero {
+        min-height: 550px;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+    }
+
+    .hero-content p {
+        font-size: 1.4rem;
+    }
+
+    .paths-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .jobs-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .process-steps {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* 🖥️ Extra Large Screens (1600px and above) */
+@media (min-width: 1600px) {
+    .careers-hero {
+        min-height: 600px;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+    }
+
+    .paths-grid,
+    .benefits-grid,
+    .jobs-grid,
+    .process-steps {
+        max-width: 1500px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .careers-hero,
+    .search-box,
+    .filters {
+        display: none;
+    }
+
+    .path-card,
+    .benefit-card,
+    .job-card {
+        page-break-inside: avoid;
+        border: 1px solid #000;
+    }
+}

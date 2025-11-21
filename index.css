@@ -1,0 +1,453 @@
+/* Reset & Base Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #1e293b;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  z-index: 1001;
+}
+
+/* Updated Logo Styling - Responsive for all screens */
+.company-logo {
+  height: 70px;
+  width: auto;
+  margin-right: 15px;
+  transition: transform 0.3s ease;
+}
+
+.logo-container a {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.company-logo:hover {
+  transform: scale(1.05);
+}
+
+header h1 {
+  color: #38bdf8;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background-color: #38bdf8;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Navigation */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: #f1f5f9;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+nav ul li a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #38bdf8;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav ul li a.active {
+  color: #38bdf8;
+}
+
+nav ul li a.active::after {
+  width: 100%;
+}
+
+/* Sections */
+section {
+  padding: 3rem 2rem;
+  border-bottom: 1px solid #334155;
+}
+
+h2 {
+  color: #38bdf8;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+              url('https://source.unsplash.com/random/1920x1080/?technology') center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero-content p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: #38bdf8;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: #0ea5e9;
+  transform: translateY(-2px);
+}
+
+/* Service Cards */
+#services ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  list-style: none;
+  padding: 2rem 0;
+}
+
+#services li {
+  background: #5312D6;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+#services li:hover {
+  transform: translateY(-5px);
+}
+
+#services li i {
+  color: #38bdf8;
+  margin-bottom: 1rem;
+}
+
+#services li h3 {
+  color: #f1f5f9;
+  margin: 1rem 0;
+}
+
+/* Contact Section */
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.contact-details {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contact-details h3 {
+  color: #38bdf8;
+  margin-bottom: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-item i {
+  color: #38bdf8;
+  font-size: 1.5rem;
+  margin-top: 0.2rem;
+}
+
+.info-item a {
+  color: #f1f5f9;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.info-item a:hover {
+  color: #38bdf8;
+}
+
+.map {
+  flex: 1;
+  min-width: 300px;
+  transition: all 0.3s ease;
+}
+
+.map:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+
+/* Section Animations */
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Large Desktop - 1200px and above */
+@media (min-width: 1200px) {
+  .company-logo {
+    height: 80px;
+  }
+}
+
+/* Tablet Responsive - 768px and below */
+@media (max-width: 768px) {
+  header {
+    padding: 1rem;
+  }
+
+  /* Logo size for tablets */
+  .company-logo {
+    height: 55px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: #1e293b;
+    transition: right 0.4s ease;
+    z-index: 1000;
+    padding-top: 80px;
+  }
+
+  nav.active {
+    right: 0;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 2rem;
+  }
+
+  nav ul li {
+    width: 100%;
+    border-bottom: 1px solid #334155;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 1rem;
+    width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-content p {
+    font-size: 1.2rem;
+  }
+
+  #services ul {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  section {
+    padding: 2rem 1rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Mobile Responsive - 480px and below */
+@media (max-width: 480px) {
+  header {
+    padding: 0.75rem;
+  }
+
+  /* Logo size for mobile */
+  .company-logo {
+    height: 45px;
+  }
+
+  nav {
+    width: 85%;
+  }
+
+  .hero {
+    padding: 1rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .cta-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  #services ul {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  #services li {
+    padding: 1.5rem;
+  }
+
+  section {
+    padding: 1.5rem 1rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .contact-info {
+    gap: 1.5rem;
+  }
+
+  .contact-details,
+  .map {
+    min-width: 100%;
+  }
+
+  .info-item {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* Extra Small Mobile - 360px and below */
+@media (max-width: 360px) {
+  /* Logo size for very small screens */
+  .company-logo {
+    height: 40px;
+    margin-right: 10px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-content p {
+    font-size: 0.9rem;
+  }
+
+  nav {
+    width: 90%;
+  }
+
+  #services li {
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,386 @@
+/* ================================
+   BASE STYLES (GLOBAL)
+================================ */
+* {
+    box-sizing: border-box;
+}
+
+.contact-main {
+    padding-top: 0px;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.contact-hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('contact-bg.jpg') center/cover;
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+}
+
+.contact-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: #38bdf8;
+}
+
+.contact-hero p {
+    font-size: 1.5rem;
+    opacity: 0.9;
+}
+
+.contact-section {
+    padding: 4rem 2rem;
+    width: 100%;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    width: 100%;
+}
+
+.contact-info h2, .contact-form-container h2 {
+    color: #38bdf8;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+/* Info Boxes */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.info-item {
+    background: #1e293b;
+    padding: 1.5rem;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.info-item:hover {
+    transform: translateY(-5px);
+}
+
+.info-item i {
+    font-size: 2rem;
+    color: #38bdf8;
+    margin-bottom: 1rem;
+}
+
+.info-item h3 {
+    color: #38bdf8;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.info-item p {
+    color: #f1f5f9;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.info-item a {
+    color: #f1f5f9;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+    font-size: 0.9rem;
+    word-break: break-all;
+}
+
+.info-item a:hover {
+    color: #38bdf8;
+}
+
+/* Form Container */
+.contact-form-container {
+    width: 100%;
+}
+
+/* Form Fields */
+.form-group {
+    position: relative;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: #1e293b;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    color: #f1f5f9;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group label {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    color: #94a3b8;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #38bdf8;
+    outline: none;
+}
+
+.form-group input:focus ~ label,
+.form-group textarea:focus ~ label,
+.form-group input:valid ~ label,
+.form-group textarea:valid ~ label {
+    top: -0.5rem;
+    left: 0.5rem;
+    font-size: 0.8rem;
+    background: #0f172a;
+    padding: 0 0.5rem;
+    color: #38bdf8;
+}
+
+/* Button */
+.contact-form button {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.contact-form button:hover {
+    background: #0ea5e9;
+    transform: translateY(-2px);
+}
+
+/* Map Section */
+.map-section {
+    padding: 4rem 2rem;
+    background: #1e293b;
+    width: 100%;
+}
+
+.map-section h2 {
+    color: #38bdf8;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 100%;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 450px;
+}
+
+/* ===============================
+   RESPONSIVE BREAKPOINTS
+================================= */
+
+/* 📱 Mobile Phones (up to 576px) */
+@media (max-width: 576px) {
+    .contact-hero {
+        padding: 60px 15px;
+    }
+
+    .contact-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .contact-hero p {
+        font-size: 1rem;
+    }
+
+    .contact-section {
+        padding: 2rem 1rem;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .info-item {
+        padding: 1.2rem;
+    }
+
+    .info-item h3 {
+        font-size: 1rem;
+    }
+
+    .info-item a,
+    .info-item p {
+        font-size: 0.85rem;
+    }
+
+    .contact-info h2, 
+    .contact-form-container h2 {
+        font-size: 1.5rem;
+    }
+
+    .map-container iframe {
+        height: 300px;
+    }
+
+    .map-section {
+        padding: 2rem 1rem;
+    }
+}
+
+.logo-container a {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.company-logo {
+    transition: transform 0.3s ease;
+}
+
+.company-logo:hover {
+    transform: scale(1.05);
+}
+
+/* 📱 Larger Phones & Small Tablets (576px - 768px) */
+@media (min-width: 577px) and (max-width: 768px) {
+    .contact-hero {
+        padding: 80px 20px;
+    }
+
+    .contact-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .contact-hero p {
+        font-size: 1.2rem;
+    }
+
+    .contact-section {
+        padding: 3rem 1.5rem;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .map-container iframe {
+        height: 350px;
+    }
+}
+
+/* 📱 Tablets (768px - 992px) */
+@media (min-width: 769px) and (max-width: 992px) {
+    .contact-hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .map-container iframe {
+        height: 400px;
+    }
+}
+
+/* 💻 Laptops (992px - 1200px) */
+@media (min-width: 993px) and (max-width: 1200px) {
+    .contact-hero h1 {
+        font-size: 3rem;
+    }
+
+    .contact-container {
+        gap: 3rem;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+}
+
+/* 🖥️ Large Screens (1200px - 1600px) */
+@media (min-width: 1201px) and (max-width: 1600px) {
+    .contact-hero h1 {
+        font-size: 3.2rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 🖥️ Extra Large Screens (1600px+) */
+@media (min-width: 1601px) {
+    .contact-hero {
+        padding: 150px 20px;
+    }
+
+    .contact-hero h1 {
+        font-size: 4rem;
+    }
+
+    .contact-section {
+        padding: 6rem 2rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .info-item {
+        padding: 2rem;
+    }
+}

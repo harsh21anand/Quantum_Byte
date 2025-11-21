@@ -1,0 +1,458 @@
+/* ==============================
+   Services Section CSS
+   ============================== */
+
+.services-main {
+    padding-top: 0;
+}
+
+.services-hero {
+    background: linear-gradient(135deg, #38bdf8, #5312D6);
+    color: white;
+    text-align: center;
+    padding: 120px 20px 80px;
+    margin-bottom: 0;
+}
+
+.services-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.services-hero p {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    animation: fadeInUp 0.8s ease-out 0.2s forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Service Section Styling */
+.service-section {
+    padding: 80px 20px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease-out;
+}
+
+.service-section.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.logo-container a {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.company-logo {
+    transition: transform 0.3s ease;
+}
+
+.company-logo:hover {
+    transform: scale(1.05);
+}
+/* Alternate background for sections */
+.service-section:nth-child(odd) {
+    background: #0f172a;
+}
+
+.service-section:nth-child(even) {
+    background: #1e293b;
+}
+
+.service-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.animate .service-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.service-content.reverse {
+    flex-direction: row-reverse;
+}
+
+.service-info {
+    flex: 1;
+    color: #f1f5f9;
+    transition: transform 0.3s ease;
+}
+
+.service-info i {
+    font-size: 3rem;
+    color: #38bdf8;
+    margin-bottom: 20px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.service-info h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #38bdf8;
+    transition: color 0.3s ease;
+}
+
+.service-info p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #cbd5e1;
+}
+
+.service-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.service-info ul li {
+    padding: 10px 0;
+    position: relative;
+    padding-left: 30px;
+    transition: all 0.3s ease;
+    color: #f1f5f9;
+}
+
+.service-info ul li:hover {
+    padding-left: 35px;
+    color: #38bdf8;
+}
+
+.service-info ul li:before {
+    content: '✓';
+    color: #38bdf8;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Service Images */
+.service-image {
+    flex: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.service-image:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(56, 189, 248, 0.3);
+}
+
+.service-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+}
+
+.service-image:hover img {
+    transform: scale(1.1);
+}
+
+/* Loading animation */
+.service-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.2), transparent);
+    animation: loading 1.5s infinite;
+}
+
+.service-image.loaded::before {
+    display: none;
+}
+
+@keyframes loading {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* CTA Buttons */
+.service-cta {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #38bdf8;
+    color: #0f172a;
+    text-decoration: none;
+    border-radius: 30px;
+    margin-top: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+    background: #0ea5e9;
+}
+
+.ripple {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 1s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Floating animation for icons */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Hover effects */
+.service-section:hover .service-info {
+    transform: translateY(-5px);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+/* 📱 Mobile (480px and below) */
+@media (max-width: 480px) {
+    .services-hero {
+        padding: 100px 15px 50px;
+    }
+
+    .services-hero h1 {
+        font-size: 2rem;
+    }
+
+    .services-hero p {
+        font-size: 1rem;
+    }
+
+    .service-section {
+        padding: 40px 15px;
+    }
+
+    .service-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .service-content.reverse {
+        flex-direction: column;
+    }
+
+    .service-info {
+        text-align: center;
+    }
+
+    .service-info i {
+        font-size: 2.5rem;
+    }
+
+    .service-info h2 {
+        font-size: 1.75rem;
+    }
+
+    .service-info p {
+        font-size: 1rem;
+    }
+
+    .service-info ul {
+        text-align: left;
+    }
+
+    .service-info ul li {
+        padding: 8px 0 8px 30px;
+        font-size: 0.95rem;
+    }
+
+    .service-image {
+        width: 100%;
+        border-radius: 15px;
+    }
+
+    .service-image img {
+        height: 250px;
+    }
+
+    .service-cta {
+        padding: 12px 30px;
+        font-size: 0.9rem;
+    }
+}
+
+/* 📱 Small Tablets (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .services-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .services-hero p {
+        font-size: 1.1rem;
+    }
+
+    .service-section {
+        padding: 60px 20px;
+    }
+
+    .service-content {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .service-content.reverse {
+        flex-direction: column;
+    }
+
+    .service-info h2 {
+        font-size: 2rem;
+    }
+
+    .service-image img {
+        height: 300px;
+    }
+}
+
+/* 💻 Tablets (769px - 992px) */
+@media (min-width: 769px) and (max-width: 992px) {
+    .services-hero h1 {
+        font-size: 3rem;
+    }
+
+    .service-section {
+        padding: 70px 30px;
+    }
+
+    .service-content {
+        gap: 40px;
+    }
+
+    .service-info h2 {
+        font-size: 2.2rem;
+    }
+
+    .service-image img {
+        height: 350px;
+    }
+}
+
+/* 💻 Small Laptops (993px - 1199px) */
+@media (min-width: 993px) and (max-width: 1199px) {
+    .service-content {
+        max-width: 1000px;
+    }
+
+    .service-image img {
+        height: 380px;
+    }
+}
+
+/* 🖥️ Large Screens (1200px and above) */
+@media (min-width: 1200px) {
+    .services-hero h1 {
+        font-size: 4rem;
+    }
+
+    .services-hero p {
+        font-size: 1.4rem;
+    }
+
+    .service-section {
+        padding: 100px 40px;
+    }
+
+    .service-info h2 {
+        font-size: 2.8rem;
+    }
+
+    .service-image img {
+        height: 450px;
+    }
+}
+
+/* 🖥️ Extra Large Screens (1600px and above) */
+@media (min-width: 1600px) {
+    .service-content {
+        max-width: 1400px;
+    }
+
+    .services-hero {
+        padding: 150px 20px 100px;
+    }
+
+    .service-section {
+        padding: 120px 60px;
+    }
+
+    .service-image img {
+        height: 500px;
+    }
+}
+
+/* ==============================
+   TABLET LANDSCAPE SPECIFIC
+   ============================== */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+    .service-image img {
+        height: 320px;
+    }
+
+    .service-section {
+        padding: 60px 30px;
+    }
+}
+
+/* ==============================
+   PRINT STYLES
+   ============================== */
+@media print {
+    .services-hero {
+        background: none;
+        color: #000;
+    }
+
+    .service-section {
+        page-break-inside: avoid;
+        background: #fff;
+        color: #000;
+    }
+
+    .service-cta {
+        display: none;
+    }
+}
